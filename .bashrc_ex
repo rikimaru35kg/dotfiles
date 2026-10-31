@@ -18,12 +18,12 @@ alias tk='tmux kill-session -t'
 alias tkill='tmux kill-server'
 alias tig='tig --all'
 alias ke='taskkill.exe /IM EXCEL.EXE /F'
-alias ll='eza -lha --git --icons --time-style=long-iso'
 alias qwen='source ~/projects/llama-options/start.sh ~/projects/llama.cpp/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf'
 alias ornith='source ~/projects/llama-options/start.sh ~/projects/llama.cpp/models/ornith-1.0-35b-Q4_K_M.gguf'
 
-command -v batcat >/dev/null && alias bat='batcat'
-command -v fdfind >/dev/null && alias fd='fdfind'
+command -v eza >/dev/null 2>&1 && alias ll='eza -lha --git --icons --time-style=long-iso'
+command -v batcat >/dev/null 2>&1 && alias bat='batcat'
+command -v fdfind >/dev/null 2>&1 && alias fd='fdfind'
 
 export EDITOR="vi"
 command -v vim >/dev/null 2>&1 && export EDITOR="vim"

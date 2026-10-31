@@ -178,12 +178,23 @@ wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_wid
   local bg = "#222222"
   local fg = "#FFFFFF"
   local title = tab.active_pane.title
-  title = title:gsub(".*[\\/]", "")  -- delete from start to last separator
-  title = title:gsub("%.exe$", "")  -- delete last .exe
+  local st = tab.active_pane.user_vars.SHELL_TYPE
 
-  -- active tab
+  -- tab title
+  if st == "msys2" then
+    title = "msys2"
+  elseif st == "ssh" then
+    title = "ssh"
+  elseif st == "powershell" then
+    title = "powershell"
+  elseif st == "wsl" then
+    title = "wsl"
+  elseif title:find("cmd") then
+    title = title:gsub("%.exe$", "")  -- delete last .exe
+  end
+
+  -- active tab color
   if tab.is_active then
-    local st = tab.active_pane.user_vars.SHELL_TYPE
     if st == "msys2" then
       bg = "#5c4972"
     elseif st == "ssh" then
