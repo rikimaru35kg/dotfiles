@@ -52,47 +52,27 @@ return {
       ---------------------------------------------------------
       -- ★ Python デバッガ（nvim-dap-python）
       ---------------------------------------------------------
-      -- ① アダプタ用: Mason の debugpy を使う（仮想環境を汚さない）
-      local mason_debugpy = vim.fn.stdpath("data") .. "/mason/packages/debugpy/venv/bin/python"
-      require("dap-python").setup(mason_debugpy)
-
-      -- ② 実行対象用: Poetry の venv Python を自動検出
-      local function get_poetry_python()
-        -- Poetry venv のパスを取得（プロジェクト直下で Neovim を開いている想定）
-        local venv = vim.fn.trim(vim.fn.system("poetry env info --path"))
-        local py = venv .. "/bin/python"               -- Linux/WSL
-        if vim.fn.has("win32") == 1 then
-          py = venv .. "\\Scripts\\python.exe"         -- Windows
+      local function get_python_path()
+        -- 1. プロジェクトの .venv を優先
+        local cwd = vim.fn.getcwd()
+        local venv_py = cwd .. (vim.fn.has("win32") == 1 and "\\.venv\\Scripts\\python.exe" or "/.venv/bin/python")
+        if vim.fn.executable(venv_py) == 1 then
+          return venv_py
         end
-        if vim.v.shell_error ~= 0 or vim.fn.executable(py) ~= 1 then
-          return nil
+        -- 2. システムの python
+        if vim.fn.executable("python") == 1 then
+          return "python"
         end
-        return py
+        -- 3. システムの python3（Linux/macOS等で python コマンドがない場合のフォールバック）
+        if vim.fn.executable("python3") == 1 then
+          return "python3"
+        end
+        return "python"
       end
 
-      -- ③ DAP の起動設定で、実行時 Python を Poetry venv にする
-      local dap = require("dap")
-      dap.configurations.python = {
-        {
-          type = "python",
-          request = "launch",
-          name = "Debug current file (Poetry venv)",
-          program = "${file}",
-          console = "integratedTerminal",  -- 入力が必要なら
-          justMyCode = true,
-          pythonPath = function()
-            local p = get_poetry_python()
-            if p and vim.fn.executable(p) == 1 then
-              return p
-            end
-            if vim.fn.executable("python") == 1 then
-              return "python"
-            end
-            return "python3"
-          end,
-
-        },
-      }
+      local dap_python = require("dap-python")
+      dap_python.setup(get_python_path())
+      dap_python.resolve_python = get_python_path
 
       ---------------------------------------------------------
       -- ★ DAP UI の設定

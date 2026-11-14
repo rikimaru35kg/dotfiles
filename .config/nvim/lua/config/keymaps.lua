@@ -14,7 +14,8 @@ ok(vim.keymap.del, "n", "<S-l>")
 -- my keymaps
 vim.keymap.set("n", "m", "5<C-e>", { noremap = true, silent = true, desc = "Scroll down 5 lines" })
 vim.keymap.set("n", "t", "5<C-y>", { noremap = true, silent = true, desc = "Scroll up 5 lines" })
-vim.keymap.set("n", "U", "<C-r>")
+vim.keymap.set("n", "U", "<C-r>", {noremap = true, silent = true, desc = "Redo"})
+vim.keymap.set("i", "jj", "<Esc>", { noremap = true, silent = true, desc = "Exit inter mode"})
 
 -- x/X で削除してもクリップボードに入れない（黒穴レジスタへ）
 vim.keymap.set({ "n", "v" }, "x", '"_x', { noremap = true, silent = true, desc = "Delete char (no clipboard)" })

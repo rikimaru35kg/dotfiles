@@ -44,6 +44,11 @@ return {
         hl.LineNrAbove = { fg = "#4880d5" }
         hl.LineNrBelow = { fg = "#4880d5" }
 
+        -- flash.nvim の強調色（暗いグレー背景＋落ち着いた暗めの文字色に変更）
+        hl.FlashLabel = { bg = "#444b6a", fg = "#a0a0a0", bold = false }
+        hl.FlashMatch = { bg = "#2e3440", fg = "#808080" }
+
+
       end,
     },
   },

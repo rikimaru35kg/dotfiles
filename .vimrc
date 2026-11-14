@@ -112,6 +112,8 @@ vmap <C-d> <C-n>
 nnoremap <leader>e :NERDTreeToggle<CR>
 " open terminal
 nnoremap <leader>t :bel term<CR>
+" exit insert mode
+inoremap jj <Esc>
 
 " no jump to matched parenthesis
 let g:loaded_matchparen = 1

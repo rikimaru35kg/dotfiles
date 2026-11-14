@@ -10,7 +10,6 @@ alias gl='git log --format="%C(auto)%d %h %ad %C(green)%an%C(reset) %s %C(blue)(
 alias gb='git branch'
 alias gdi='git diff'
 alias lsblk='lsblk -o NAME,SIZE,FSUSED,FSUSE%,TYPE,FSTYPE,MOUNTPOINTS,VENDOR,MODEL,UUID'
-alias bat='batcat'
 alias tls='tmux ls'
 alias tn='tmux new-session -s'
 alias ta='tmux a -t'
@@ -174,6 +173,7 @@ if [[ $MSYSTEM == "UCRT64" ]]; then
   export PATH="$PATH:/c/Users/${USER}/AppData/Local/Programs/Microsoft VS Code/bin"
   export XDG_CONFIG_HOME="$HOME/.config"
   export STARSHIP_CONFIG="$HOME/.config/starship.toml"
+  export YAZI_CONFIG_HOME="$HOME/.config/yazi"
 fi
 
 # locale
