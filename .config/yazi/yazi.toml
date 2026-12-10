@@ -71,11 +71,16 @@ browser = [
 	{ run = 'start "" %s1', desc = "Open in browser", for = "windows", orphan = true },
 	{ run = "open %s",      desc = "Open in browser", for = "macos" },
 ]
+explorer = [
+	{ run = "powershell.exe -Command \"Start-Process -FilePath '$(wslpath -w %s1)'\"", desc = "Open in Explorer", for = "linux", orphan = true },
+	{ run = 'explorer %s1', desc = "Open in Explorer", for = "windows", orphan = true },
+	{ run = "open %s",      desc = "Open in Finder",   for = "macos" },
+]
 
 [open]
 rules = [
 	# Folder
-	{ mime = "folder/*", use = [ "edit", "open", "reveal" ] },
+	{ mime = "folder/*", use = [ "explorer", "edit", "open", "reveal" ] },
 	# HTML / Web
 	{ mime = "text/html", use = [ "browser", "edit", "reveal" ] },
 	{ url = "*.{html,htm}", use = [ "browser", "edit", "reveal" ] },
